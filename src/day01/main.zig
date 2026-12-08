@@ -67,23 +67,15 @@ fn part2(allocator: std.mem.Allocator, data: []const u8) !i64 {
 
 pub fn main(init: std.process.Init) !void {
     const allocator = init.gpa;
-    const arena = init.arena.allocator();
-    const args = try init.minimal.args.toSlice(arena);
 
-    // TODO - extract use_example into util for reuse
-    var use_example = false;
-    for (args[1..]) |arg| {
-        if (std.mem.eql(u8, arg, "example")) use_example = true;
-    }
+    const use_example = try util.useExample(init);
     const data = if (use_example) example else input;
 
-    var buf: [256]u8 = undefined;
-    var stdout: std.Io.File.Writer = .init(.stdout(), init.io, &buf);
-    defer stdout.interface.flush() catch {};
-    const w = &stdout.interface;
-
-    try w.print("part 1: {d}\n", .{try part1(allocator, data)});
-    try w.print("part 2: {d}\n", .{try part2(allocator, data)});
+    try util.reportResults(
+        init.io,
+        try part1(allocator, data),
+        try part2(allocator, data),
+    );
 }
 
 test "part 1 example" {
