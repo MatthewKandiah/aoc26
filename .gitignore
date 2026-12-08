@@ -1,7 +1,2 @@
 .zig-cache/
 zig-out/
-
-# Real AoC inputs should not be redistributed; keep examples committed.
-# The day01 placeholder stays so a fresh clone still builds.
-src/day*/input.txt
-!src/day01/input.txt
