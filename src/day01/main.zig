@@ -87,9 +87,13 @@ pub fn main(init: std.process.Init) !void {
 }
 
 test "part 1 example" {
-    try std.testing.expectEqual(@as(i64, 186276), try part1(example));
+    var gpa: std.heap.DebugAllocator(.{}) = .init;
+    const allocator = gpa.allocator();
+    try std.testing.expectEqual(@as(i64, 186276), try part1(allocator, example));
 }
 
 test "part 2 example" {
-    try std.testing.expectEqual(@as(i64, 0), try part2(example));
+    var gpa: std.heap.DebugAllocator(.{}) = .init;
+    const allocator = gpa.allocator();
+    try std.testing.expectEqual(@as(i64, 193050), try part2(allocator, example));
 }
